@@ -102,7 +102,7 @@ class Logs {
 			return fr;
 		}).catch(function(err) {
 			Common.displayError(err);
-			that._table.display_status("error");
+			that._table.display_status("error", err.message || null);
 		}).finally(function() {
 			that._fetching = false;
 		});
