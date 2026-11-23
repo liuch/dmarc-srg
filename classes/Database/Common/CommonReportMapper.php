@@ -208,11 +208,11 @@ class CommonReportMapper implements ReportMapperInterface
                 'INSERT INTO ' . $this->connector->tablePrefix('rptrecords')
                 . ' (report_id, ip, rcount, disposition, reason, dkim_auth, spf_auth, dkim_align,'
                 . ' spf_align, envelope_to, envelope_from, header_from)'
-                . ' VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                . ' VALUES (?, UNHEX(?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
             );
             foreach ($data->records as &$rec_data) {
                 $st->bindValue(1, $new_id, \PDO::PARAM_INT);
-                $st->bindValue(2, inet_pton($rec_data['ip']), \PDO::PARAM_STR);
+                $st->bindValue(2, bin2hex(inet_pton($rec_data['ip'])), \PDO::PARAM_STR);
                 $st->bindValue(3, $rec_data['count'], \PDO::PARAM_INT);
                 $st->bindValue(4, array_search($rec_data['disposition'], Common::$disposition), \PDO::PARAM_INT);
                 self::sqlBindJson($st, 5, $rec_data['reason']);

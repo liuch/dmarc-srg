@@ -79,9 +79,9 @@ class CommonHostMapper implements HostMapperInterface
                 'SELECT COUNT(*), SUM(rc) FROM (SELECT COUNT(report_id), SUM(rcount) AS rc FROM '
                 . $this->connector->tablePrefix('rptrecords') . ' AS rr INNER JOIN '
                 . $this->connector->tablePrefix('reports') . ' AS rp ON rr.report_id = rp.id'
-                . $user_domains1 . ' WHERE rr.ip = ?' . $user_domains2 . ' GROUP BY report_id) as t'
+                . $user_domains1 . ' WHERE rr.ip = UNHEX(?)' . $user_domains2 . ' GROUP BY report_id) as t'
             );
-            $st->bindValue(1, inet_pton($data['ip']), \PDO::PARAM_STR);
+            $st->bindValue(1, bin2hex(inet_pton($data['ip'])), \PDO::PARAM_STR);
             $st->execute();
             $row = $st->fetch(\PDO::FETCH_NUM);
             $res['reports'] = intval($row[0]);
@@ -91,9 +91,9 @@ class CommonHostMapper implements HostMapperInterface
                 'SELECT rp.id, begin_time FROM ' . $this->connector->tablePrefix('rptrecords')
                 . ' AS rr INNER JOIN ' . $this->connector->tablePrefix('reports')
                 . ' AS rp ON rr.report_id = rp.id' . $user_domains1
-                . ' WHERE rr.ip = ?' . $user_domains2 . ' GROUP BY report_id ORDER BY begin_time DESC LIMIT 2'
+                . ' WHERE rr.ip = UNHEX(?)' . $user_domains2 . ' GROUP BY report_id ORDER BY begin_time DESC LIMIT 2'
             );
-            $st->bindValue(1, inet_pton($data['ip']), \PDO::PARAM_STR);
+            $st->bindValue(1, bin2hex(inet_pton($data['ip'])), \PDO::PARAM_STR);
             $st->execute();
             $last_report = [];
             while ($row = $st->fetch(\PDO::FETCH_NUM)) {
