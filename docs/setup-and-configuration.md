@@ -48,7 +48,7 @@ My intention was to collect reports from an imap mailbox, so I needed to install
 You can do this using the **composer** package manager for PHP.
 
 ```shell
-curl -o composer https://getcomposer.org/download/latest-stable/composer.phar
+curl --compressed -o composer https://getcomposer.org/download/latest-stable/composer.phar
 php composer selfupdate
 php composer install -n
 ```
